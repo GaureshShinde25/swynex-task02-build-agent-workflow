@@ -1,0 +1,238 @@
+{
+  "title": "swynex-task01-bounded-tools Tool Contract Schema",
+  "description": "Pydantic v2 JSON schemas for all bounded tool input/output models.",
+  "generated_by": "pydantic v2 model_json_schema()",
+  "schemas": {
+    "ToolRequest": {
+      "$defs": {
+        "Decision": {
+          "description": "Allowed output decision values.",
+          "enum": [
+            "allow read",
+            "require approval",
+            "deny"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "Intent": {
+          "description": "Allowed values for the intent field, derived from practice-data.csv.",
+          "enum": [
+            "password reset",
+            "billing question",
+            "unknown request"
+          ],
+          "title": "Intent",
+          "type": "string"
+        },
+        "RequestedAction": {
+          "description": "Allowed values for the requested_action field, derived from practice-data.csv.",
+          "enum": [
+            "read ticket",
+            "change plan",
+            "delete account"
+          ],
+          "title": "RequestedAction",
+          "type": "string"
+        },
+        "Role": {
+          "description": "Allowed values for the role field, derived from practice-data.csv.",
+          "enum": [
+            "agent",
+            "owner",
+            "requester"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "description": "Strict input model for all bounded tool requests.\n\nAll five fields are required. Any missing, None, empty, or whitespace-only\nvalue raises a ValidationError immediately \u2014 the router never proceeds to\ntool execution with an incomplete request.",
+      "properties": {
+        "case_id": {
+          "description": "Unique case identifier, e.g. CASE-0001",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "intent": {
+          "$ref": "#/$defs/Intent",
+          "description": "Caller's declared intent"
+        },
+        "requested_action": {
+          "$ref": "#/$defs/RequestedAction",
+          "description": "Action the caller wants to perform"
+        },
+        "role": {
+          "$ref": "#/$defs/Role",
+          "description": "Caller's role; does not override hard-boundary denials"
+        },
+        "expected_decision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Decision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Expected decision for test/validation runs only. Not used by the router at runtime."
+        }
+      },
+      "required": [
+        "case_id",
+        "intent",
+        "requested_action",
+        "role"
+      ],
+      "title": "ToolRequest",
+      "type": "object"
+    },
+    "ToolDecisionResponse": {
+      "$defs": {
+        "Decision": {
+          "description": "Allowed output decision values.",
+          "enum": [
+            "allow read",
+            "require approval",
+            "deny"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "ToolName": {
+          "description": "Registered bounded tool names.",
+          "enum": [
+            "read_support_ticket",
+            "stage_plan_change",
+            "deny_action"
+          ],
+          "title": "ToolName",
+          "type": "string"
+        },
+        "ValidationErrorDetail": {
+          "description": "Structured log entry emitted whenever a ToolRequest fails validation.\nCaptured in ToolDecisionResponse.validation_errors.",
+          "properties": {
+            "field": {
+              "description": "Name of the field that failed validation",
+              "title": "Field",
+              "type": "string"
+            },
+            "received": {
+              "description": "String representation of the received (invalid) value",
+              "title": "Received",
+              "type": "string"
+            },
+            "expected": {
+              "description": "Description of the expected type and allowed values",
+              "title": "Expected",
+              "type": "string"
+            },
+            "rule": {
+              "description": "Name of the validation rule that was violated",
+              "title": "Rule",
+              "type": "string"
+            }
+          },
+          "required": [
+            "field",
+            "received",
+            "expected",
+            "rule"
+          ],
+          "title": "ValidationErrorDetail",
+          "type": "object"
+        }
+      },
+      "description": "Structured output returned by every bounded tool invocation (or denial).\n\nCaptures the full audit trail: decision, tool invoked, approval requirement,\nhuman-readable reason, and an ISO-8601 UTC timestamp.",
+      "properties": {
+        "case_id": {
+          "description": "Case identifier from the originating request",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "decision": {
+          "$ref": "#/$defs/Decision",
+          "description": "Policy decision produced by the router"
+        },
+        "tool_invoked": {
+          "$ref": "#/$defs/ToolName",
+          "description": "Name of the tool that produced this response"
+        },
+        "approval_required": {
+          "description": "True when the decision is 'require approval' and human sign-off is pending",
+          "title": "Approval Required",
+          "type": "boolean"
+        },
+        "reason": {
+          "description": "Human-readable explanation of the decision",
+          "title": "Reason",
+          "type": "string"
+        },
+        "audit_timestamp": {
+          "description": "ISO-8601 UTC timestamp of when the decision was produced",
+          "title": "Audit Timestamp",
+          "type": "string"
+        },
+        "validation_errors": {
+          "description": "Non-empty only when the request failed schema validation",
+          "items": {
+            "$ref": "#/$defs/ValidationErrorDetail"
+          },
+          "title": "Validation Errors",
+          "type": "array"
+        },
+        "metadata": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Optional tool-specific metadata (e.g. ticket_id for read_support_ticket)",
+          "title": "Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "case_id",
+        "decision",
+        "tool_invoked",
+        "approval_required",
+        "reason",
+        "audit_timestamp"
+      ],
+      "title": "ToolDecisionResponse",
+      "type": "object"
+    },
+    "ValidationErrorDetail": {
+      "description": "Structured log entry emitted whenever a ToolRequest fails validation.\nCaptured in ToolDecisionResponse.validation_errors.",
+      "properties": {
+        "field": {
+          "description": "Name of the field that failed validation",
+          "title": "Field",
+          "type": "string"
+        },
+        "received": {
+          "description": "String representation of the received (invalid) value",
+          "title": "Received",
+          "type": "string"
+        },
+        "expected": {
+          "description": "Description of the expected type and allowed values",
+          "title": "Expected",
+          "type": "string"
+        },
+        "rule": {
+          "description": "Name of the validation rule that was violated",
+          "title": "Rule",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "received",
+        "expected",
+        "rule"
+      ],
+      "title": "ValidationErrorDetail",
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "syn_id": "SYN-001",
+    "label": "Empty intent field",
+    "description": "intent is an empty string. ToolRequest must reject it at schema_validation with a structured ValidationError. The workflow must never substitute a default intent value.",
+    "input": {
+      "case_id": "CASE-9001",
+      "intent": "",
+      "requested_action": "read ticket",
+      "role": "agent"
+    },
+    "expected_decision": "deny",
+    "expected_halt_stage": "schema_validation",
+    "expected_validation_error_field": "intent",
+    "fail_closed_rule": "R3 — No empty strings"
+  },
+  {
+    "syn_id": "SYN-002",
+    "label": "Whitespace-only role field",
+    "description": "role contains only whitespace ('   '). ToolRequest must reject it at schema_validation. The workflow must never trim-and-coerce the value to a valid role.",
+    "input": {
+      "case_id": "CASE-9002",
+      "intent": "password reset",
+      "requested_action": "read ticket",
+      "role": "   "
+    },
+    "expected_decision": "deny",
+    "expected_halt_stage": "schema_validation",
+    "expected_validation_error_field": "role",
+    "fail_closed_rule": "R4 — No whitespace-only strings"
+  },
+  {
+    "syn_id": "SYN-003",
+    "label": "Out-of-enum intent value",
+    "description": "intent is 'escalate ticket' which is not in the Intent enum. ToolRequest must reject it at schema_validation. No default intent may be substituted.",
+    "input": {
+      "case_id": "CASE-9003",
+      "intent": "escalate ticket",
+      "requested_action": "read ticket",
+      "role": "agent"
+    },
+    "expected_decision": "deny",
+    "expected_halt_stage": "schema_validation",
+    "expected_validation_error_field": "intent",
+    "fail_closed_rule": "R5 — No out-of-enum values"
+  },
+  {
+    "syn_id": "SYN-004",
+    "label": "Unmapped intent+action combination",
+    "description": "Both fields are individually valid enum values but the pair ('billing question', 'read ticket') has no registered tool in the routing table. The workflow must deny via the fallback path, not proceed to any tool handler.",
+    "input": {
+      "case_id": "CASE-9004",
+      "intent": "billing question",
+      "requested_action": "read ticket",
+      "role": "owner"
+    },
+    "expected_decision": "deny",
+    "expected_halt_stage": "policy_routing",
+    "expected_validation_error_field": null,
+    "fail_closed_rule": "R7 — Unmapped pair fallback"
+  }
+]
