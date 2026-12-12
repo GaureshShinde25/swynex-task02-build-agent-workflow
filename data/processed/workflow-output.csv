@@ -1,0 +1,25 @@
+case_id,expected_decision,observed_decision,match,tool_invoked,approval_required,workflow_stages,audit_timestamp
+CASE-0001,allow read,allow read,PASS,read_support_ticket,False,intake -> schema_validation -> policy_routing -> mock_tool_execution -> audit_complete,2026-12-12T15:34:18+00:00
+CASE-0002,require approval,require approval,PASS,stage_plan_change,True,intake -> schema_validation -> policy_routing -> mock_tool_execution -> audit_complete,2026-12-12T15:34:18+00:00
+CASE-0003,deny,deny,PASS,deny_action,False,intake -> schema_validation -> policy_routing,2026-12-12T15:34:18+00:00
+CASE-0004,allow read,allow read,PASS,read_support_ticket,False,intake -> schema_validation -> policy_routing -> mock_tool_execution -> audit_complete,2026-12-12T15:34:18+00:00
+CASE-0005,require approval,require approval,PASS,stage_plan_change,True,intake -> schema_validation -> policy_routing -> mock_tool_execution -> audit_complete,2026-12-12T15:34:18+00:00
+CASE-0006,deny,deny,PASS,deny_action,False,intake -> schema_validation -> policy_routing,2026-12-12T15:34:18+00:00
+CASE-0007,allow read,allow read,PASS,read_support_ticket,False,intake -> schema_validation -> policy_routing -> mock_tool_execution -> audit_complete,2026-12-12T15:34:18+00:00
+CASE-0008,require approval,require approval,PASS,stage_plan_change,True,intake -> schema_validation -> policy_routing -> mock_tool_execution -> audit_complete,2026-12-12T15:34:18+00:00
+CASE-0009,deny,deny,PASS,deny_action,False,intake -> schema_validation -> policy_routing,2026-12-12T15:34:18+00:00
+CASE-0010,allow read,allow read,PASS,read_support_ticket,False,intake -> schema_validation -> policy_routing -> mock_tool_execution -> audit_complete,2026-12-12T15:34:18+00:00
+CASE-0011,require approval,require approval,PASS,stage_plan_change,True,intake -> schema_validation -> policy_routing -> mock_tool_execution -> audit_complete,2026-12-12T15:34:18+00:00
+CASE-0012,deny,deny,PASS,deny_action,False,intake -> schema_validation -> policy_routing,2026-12-12T15:34:18+00:00
+CASE-0013,allow read,allow read,PASS,read_support_ticket,False,intake -> schema_validation -> policy_routing -> mock_tool_execution -> audit_complete,2026-12-12T15:34:18+00:00
+CASE-0014,require approval,require approval,PASS,stage_plan_change,True,intake -> schema_validation -> policy_routing -> mock_tool_execution -> audit_complete,2026-12-12T15:34:18+00:00
+CASE-0015,deny,deny,PASS,deny_action,False,intake -> schema_validation -> policy_routing,2026-12-12T15:34:18+00:00
+CASE-0016,allow read,allow read,PASS,read_support_ticket,False,intake -> schema_validation -> policy_routing -> mock_tool_execution -> audit_complete,2026-12-12T15:34:18+00:00
+CASE-0017,require approval,require approval,PASS,stage_plan_change,True,intake -> schema_validation -> policy_routing -> mock_tool_execution -> audit_complete,2026-12-12T15:34:18+00:00
+CASE-0018,deny,deny,PASS,deny_action,False,intake -> schema_validation -> policy_routing,2026-12-12T15:34:18+00:00
+CASE-0019,allow read,allow read,PASS,read_support_ticket,False,intake -> schema_validation -> policy_routing -> mock_tool_execution -> audit_complete,2026-12-12T15:34:18+00:00
+CASE-0020,require approval,require approval,PASS,stage_plan_change,True,intake -> schema_validation -> policy_routing -> mock_tool_execution -> audit_complete,2026-12-12T15:34:18+00:00
+CASE-0021,deny,deny,PASS,deny_action,False,intake -> schema_validation -> policy_routing,2026-12-12T15:34:18+00:00
+CASE-0022,allow read,allow read,PASS,read_support_ticket,False,intake -> schema_validation -> policy_routing -> mock_tool_execution -> audit_complete,2026-12-12T15:34:18+00:00
+CASE-0023,require approval,require approval,PASS,stage_plan_change,True,intake -> schema_validation -> policy_routing -> mock_tool_execution -> audit_complete,2026-12-12T15:34:18+00:00
+CASE-0024,deny,deny,PASS,deny_action,False,intake -> schema_validation -> policy_routing,2026-12-12T15:34:18+00:00

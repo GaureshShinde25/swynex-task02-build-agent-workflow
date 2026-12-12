@@ -1,1 +1,4 @@
-workflow_run_id,stage,tool_name,input_summary,output_status,error_message,validated
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,,,, 
+T02,Missing or empty input,,,,
+T03,Constraint violation,,,,
